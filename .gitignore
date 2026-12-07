@@ -1,5 +1,6 @@
 HELP.md
 INSTRUCTIONS.md
+SERVER_INSTRUCTIONS.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
