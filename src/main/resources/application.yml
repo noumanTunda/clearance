@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: clearance-core-service
+  datasource:
+    url: "${DB_URL:jdbc:mysql://localhost:3306/clearance_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}"
+    username: "${DB_USERNAME:clearance}"
+    password: "${DB_PASSWORD:clearance}"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: "${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/clearance-realm}"
+          jwk-set-uri: "${KEYCLOAK_JWK_SET_URI:http://localhost:8080/realms/clearance-realm/protocol/openid-connect/certs}"
+  jackson:
+    default-property-inclusion: always
+
+server:
+  port: 8081
+  error:
+    include-message: never
+    include-stacktrace: never
+
+minio:
+  endpoint: "${MINIO_ENDPOINT:http://localhost:9000}"
+  access-key: "${MINIO_ACCESS_KEY:minioadmin}"
+  secret-key: "${MINIO_SECRET_KEY:minioadmin}"
+  bucket-name: "${MINIO_BUCKET:approved-certificates}"
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    persist-authorization: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.tundalabs.clearance: INFO
